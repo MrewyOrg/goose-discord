@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Linux is now a tested platform: the full suite passes on Ubuntu in CI alongside macOS.
+- CI actions are pinned to commit SHAs (org policy) and kept current by Dependabot.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
