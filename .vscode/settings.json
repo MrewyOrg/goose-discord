@@ -1,0 +1,54 @@
+{
+  "files.associations": {
+    "*.goose": "goose",
+    "*.build": "goose",
+    "csrc/*.h": "c"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/__pycache__": true
+  },
+  "search.exclude": {
+    "spec/openapi.json": true,
+    "src/gen_models.goose": true,
+    "src/gen_endpoints.goose": true
+  },
+  "files.readonlyInclude": {
+    "src/gen_models.goose": true,
+    "src/gen_endpoints.goose": true
+  },
+  "files.watcherExclude": {
+    "spec/**": true
+  },
+  "editor.rulers": [120],
+  "editor.trimAutoWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.eol": "\n",
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+    "editor.wordWrap": "on"
+  },
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[c]": {
+    "editor.tabSize": 4
+  },
+  "C_Cpp.default.cStandard": "c11",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/csrc",
+    "${env:GOOSE_ROOT}/src/runtime",
+    "/opt/homebrew/opt/openssl/include",
+    "/usr/local/opt/openssl/include"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "markdown.extension.toc.levels": "2..3",
+  "terminal.integrated.env.osx": {
+    "GOOSE": "${env:GOOSE_ROOT}/build/goose"
+  },
+  "terminal.integrated.env.linux": {
+    "GOOSE": "${env:GOOSE_ROOT}/build/goose"
+  }
+}

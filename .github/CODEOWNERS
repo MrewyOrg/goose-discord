@@ -1,0 +1,9 @@
+# Default owner for everything in the repository.
+*                         @Mrewy
+
+# Native transport, Gateway thread and REST/rate limiting need a careful second look.
+/csrc/                    @Mrewy
+/src/gateway.goose        @Mrewy
+/src/ratelimit.goose      @Mrewy
+/tools/codegen.py         @Mrewy
+/.github/                 @Mrewy

@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The Goose compiler commit this library is built and tested against.
+  GOOSE_REF: 96bc6e2d0efaa1dd87ec1b645d9f6a799590c242
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          cmake pkg-config libssl-dev libcurl4-openssl-dev zlib1g-dev
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: brew install openssl pkg-config || true
+
+      # The compiler lives outside the workspace: every .goose file under the
+      # package root would otherwise count as part of the package.
+      - name: Restore Goose compiler
+        id: goose-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/goose
+          key: goose-${{ runner.os }}-${{ env.GOOSE_REF }}-v1
+
+      - name: Build Goose compiler
+        if: steps.goose-cache.outputs.cache-hit != 'true'
+        run: |
+          git init "$RUNNER_TEMP/goose"
+          cd "$RUNNER_TEMP/goose"
+          git remote add origin https://github.com/aardappel/goose.git
+          git fetch --depth 1 origin "$GOOSE_REF"
+          git checkout --detach FETCH_HEAD
+          git submodule update --init --recursive --depth 1
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+
+      - name: Configure environment
+        run: |
+          echo "GOOSE=$RUNNER_TEMP/goose/build/goose" >> "$GITHUB_ENV"
+          echo "GOOSE_ROOT=$RUNNER_TEMP/goose" >> "$GITHUB_ENV"
+          if [ "$RUNNER_OS" = macOS ]; then
+            echo "PKG_CONFIG_PATH=$(brew --prefix openssl)/lib/pkgconfig" >> "$GITHUB_ENV"
+            echo "OPENSSL_ROOT_DIR=$(brew --prefix openssl)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Goose version
+        run: '"$GOOSE" --version'
+
+      - name: C shim (-Wall -Wextra -Werror)
+        run: make cc
+
+      - name: Tests
+        run: make test
+
+      - name: Examples
+        run: make examples
+
+  codegen:
+    name: codegen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Byte-compile generator
+        run: python -m py_compile tools/codegen.py
+      - name: Generated files are up to date
+        run: make check-codegen PYTHON=python
+      - name: Generator is deterministic
+        run: |
+          python tools/codegen.py
+          sha256sum src/gen_*.goose > /tmp/first.sha
+          python tools/codegen.py
+          sha256sum -c /tmp/first.sha
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ruff (tools/)
+        run: pipx run ruff check tools
+      - name: actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+          ./actionlint -color

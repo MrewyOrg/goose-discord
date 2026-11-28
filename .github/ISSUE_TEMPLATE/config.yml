@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/MrewyOrg/goose-discord/security/advisories/new
+    about: Report privately. Please don't open a public issue.
+  - name: Questions and help
+    url: https://github.com/MrewyOrg/goose-discord/discussions
+    about: Usage questions, ideas and show-and-tell.
+  - name: Discord API behaviour
+    url: https://github.com/discord/discord-api-docs
+    about: Questions about Discord's API itself belong upstream.

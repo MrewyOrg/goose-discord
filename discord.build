@@ -1,0 +1,4 @@
+// Native part of goose-discord: the CMake static target that bundles the
+// C shim with OpenSSL, libcurl and zlib (full link line via BuildCMakePart).
+cmake_target = "discord_net";
+exclude = ["tools", "examples", "tests", "spec"];

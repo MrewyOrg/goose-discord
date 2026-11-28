@@ -1,0 +1,30 @@
+# Built executables (goose build writes them beside the source)
+/tests/*
+!/tests/*.goose
+!/tests/fixtures/
+/examples/*
+!/examples/*.goose
+*.exe
+*.o
+*.a
+*.dylib
+*.so
+*.dSYM/
+build/
+# goose -o output and temporaries
+*.c.tmp
+/*.c
+/tests/*.c
+/examples/*.c
+*.tmp
+*.log
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.serena/
+.review/
+.ruff_cache/
+.venv/
+.idea/
+*.swp

@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "goose-discord: test", "type": "shell", "command": "make test", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "goose-discord: examples", "type": "shell", "command": "make examples", "group": "build", "problemMatcher": [] },
+    { "label": "goose-discord: codegen", "type": "shell", "command": "make codegen", "problemMatcher": [] },
+    { "label": "goose-discord: check", "type": "shell", "command": "make check", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] }
+  ]
+}

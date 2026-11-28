@@ -1,0 +1,59 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "27 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GOOSE_REF: 96bc6e2d0efaa1dd87ec1b645d9f6a799590c242
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: c-cpp
+            build-mode: manual
+          - language: python
+            build-mode: none
+          - language: actions
+            build-mode: none
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+
+      # The C shim is the only C; it needs goose.h from the pinned compiler.
+      - name: Build C shim
+        if: matrix.build-mode == 'manual'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libssl-dev libcurl4-openssl-dev zlib1g-dev
+          mkdir -p "$RUNNER_TEMP/goose-runtime"
+          curl -sSfL "https://raw.githubusercontent.com/aardappel/goose/$GOOSE_REF/src/runtime/goose.h" \
+            -o "$RUNNER_TEMP/goose-runtime/goose.h"
+          cc -std=c11 -Wall -Wextra -c csrc/discord_net.c -I csrc -I "$RUNNER_TEMP/goose-runtime" -o /tmp/discord_net.o
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{ matrix.language }}"

@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in goose-discord does not work as documented.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Never paste a bot token.** Security problems go to
+        [a private advisory](https://github.com/MrewyOrg/goose-discord/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest Goose program (or test) that shows the problem.
+      render: goose
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Gateway (connection, heartbeats, resume, sharding)
+        - Events / decoding
+        - REST / rate limits
+        - Interactions / slash commands
+        - Generated models or endpoints (codegen)
+        - C shim / build / linking
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output, close codes, logs
+      description: Compiler errors, close codes (e.g. 4004), HTTP statuses, crash output. Redact tokens and ids.
+      render: text
+  - type: input
+    id: goose
+    attributes:
+      label: Goose compiler version
+      description: Output of `goose --version`.
+      placeholder: goose 96bc6e2 (runtime ce832afee04f)
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS, C compiler, OpenSSL / libcurl versions
+      placeholder: macOS 26 arm64, clang 21, OpenSSL 3.5, curl 8.7
+    validations:
+      required: true

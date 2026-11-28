@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an addition or change.
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that goose-discord makes hard or impossible?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behaviour
+      description: Sketch the Goose API you would like to write. Link Discord docs where relevant.
+      render: goose
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I checked the locked design decisions in HANDOFF.md (e.g. no Voice in v1, stateless/cache-free).
+          required: true

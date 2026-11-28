@@ -1,0 +1,11 @@
+goose-discord
+Copyright 2026 The goose-discord Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+spec/openapi.json is the Discord HTTP API OpenAPI description published by
+Discord at https://github.com/discord/discord-api-spec and is distributed
+under that project's license. src/gen_models.goose and src/gen_endpoints.goose
+are generated from it by tools/codegen.py.
+
+goose-discord is not affiliated with or endorsed by Discord Inc.
