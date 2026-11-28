@@ -219,3 +219,4 @@ TLS requires 1.2+ with peer and hostname verification.
   connect can delay other shards' heartbeats.
 - The event queue is bounded by count, not bytes.
 - At most 16 shards per process; no Voice; no entity cache.
+- POSIX only (macOS, Linux): the C shim uses POSIX sockets, `poll()` and a self-pipe.

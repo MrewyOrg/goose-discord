@@ -7,6 +7,7 @@ make test_gateway   # one program
 ```
 
 Threads need `goose build`: every test is built into an executable beside its source and run.
+CI runs the same `make` targets on macOS (arm64) and Ubuntu (x86-64) for every push and pull request.
 
 | Program | Covers |
 |---|---|

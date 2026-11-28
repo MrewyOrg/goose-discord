@@ -37,4 +37,4 @@ let VERSION = "0.1.0";
 // - Native size caps (32 MiB HTTP body, 64 MiB inflated message) assume the
 //   default Goose data-stack reservation; a program built with a much smaller
 //   --stack-reserve should lower them or expect an abort on huge responses.
-// - Linux builds are expected to work but have not been verified.
+// - Tested on macOS and Linux (CI); Windows is not supported (POSIX sockets and poll()).

@@ -17,7 +17,7 @@ Gateway · REST · Slash commands · zlib-stream · sharding · no heap, no GC
 
 > [!NOTE]
 > goose-discord is **pre-1.0**. The API may still change between minor versions.
-> It is tested on macOS; Linux is built in CI but not yet battle-tested.
+> The full test suite runs on macOS and Linux in CI on every change.
 
 ## Highlights
 
@@ -82,7 +82,7 @@ More in [docs/getting-started.md](docs/getting-started.md) and [`examples/`](exa
 | Goose compiler | built from [aardappel/goose](https://github.com/aardappel/goose) at the commit pinned in [`ci.yml`](.github/workflows/ci.yml) |
 | C toolchain | C11 compiler, CMake ≥ 3.20 |
 | Libraries | OpenSSL 3+, libcurl, zlib; Python 3.10+ for codegen (`brew install openssl` / `apt install libssl-dev libcurl4-openssl-dev zlib1g-dev`) |
-| Platforms | macOS (tested), Linux (CI) |
+| Platforms | macOS and Linux, tested in CI on macOS arm64 and Ubuntu x86-64 (Windows not supported) |
 
 The package's C shim is built automatically through CMake (`cmake_target = "discord_net"`),
 which resolves Homebrew/system library paths for you.

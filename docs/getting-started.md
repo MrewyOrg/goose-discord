@@ -2,7 +2,8 @@
 
 ## 1. Toolchain
 
-goose-discord needs the Goose compiler, a C11 compiler, CMake ≥ 3.20, OpenSSL 3+, libcurl and zlib.
+goose-discord runs on macOS and Linux (both tested in CI; Windows is not supported). It needs the Goose
+compiler, a C11 compiler, CMake ≥ 3.20, OpenSSL 3+, libcurl and zlib.
 
 ```bash
 # macOS
