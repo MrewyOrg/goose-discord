@@ -1,7 +1,7 @@
 # Normalize line endings; Goose sources, C and scripts are always LF.
 * text=auto eol=lf
 
-*.goose text diff=rust linguist-language=Text
+*.goose text diff=rust
 *.build text
 *.c     text diff=cpp
 *.h     text diff=cpp
